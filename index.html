@@ -54,10 +54,14 @@ canvas{display:block;position:fixed;left:0;top:0;z-index:1;cursor:crosshair}
 .logo{font-size:clamp(38px,10vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1;
   background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);font-weight:500;font-size:15px;margin:10px 0 20px}
-.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:2px;background:#EEEBFF;border-radius:24px;padding:4px;margin-bottom:20px}
-.chip{border:0;background:transparent;color:var(--muted);font:600 14px Lexend;padding:8px 13px;border-radius:99px;cursor:pointer;transition:.15s}
+.sec{display:block;text-align:left;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);margin:0 4px 8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#EEEBFF;border-radius:22px;padding:5px;margin-bottom:18px}
+.chip{border:0;background:transparent;color:var(--muted);font:600 13px Lexend;padding:9px 4px;white-space:nowrap;text-align:center;border-radius:99px;cursor:pointer;transition:.15s}
 .chip.on{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(90,70,160,.16)}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px}
+.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.card{grid-column:span 2}.card.big{grid-column:span 3}
+.card.big{display:flex;flex-direction:column;align-items:center}
+@media(max-width:480px){.panel{padding:22px 14px 18px}.card{padding:12px 6px 12px;border-radius:20px}.card i{width:44px;height:44px;font-size:22px;border-radius:16px;margin-bottom:6px}.card b{font-size:14px}.card.big small{font-size:11.5px}.card.t small{font-size:11px}.modes{gap:8px}}
 .card{background:#fff;border-radius:24px;padding:18px 12px 16px;cursor:pointer;border:2px solid transparent;box-shadow:0 6px 20px rgba(90,70,160,.1);transition:.18s}
 .card:hover{transform:translateY(-4px);border-color:var(--d)}
 .card:active{transform:scale(.97)}
@@ -117,13 +121,15 @@ canvas{display:block;position:fixed;left:0;top:0;z-index:1;cursor:crosshair}
 <div id="menu" class="ov"><div class="panel">
   <div class="logo">Chém Chữ</div>
   <p class="sub" id="subt">Chém vật thể, nghe phát âm, học từ tiếng Anh</p>
+  <span class="sec">CHỦ ĐỀ TỪ VỰNG</span>
   <div class="seg" id="chips"></div>
+  <span class="sec">CHẾ ĐỘ CHƠI</span>
   <div class="modes">
-    <div class="card" style="--c:#D8F6EF;--d:#6FD9C0" data-m="practice"><i>🌱</i><b>Luyện tập</b><small>Không bom, không mất mạng</small></div>
-    <div class="card" style="--c:#FFE0EC;--d:#FF8FB8" data-m="classic"><i>🎮</i><b>Cổ điển</b><small>3 mạng, tránh quả bom</small></div>
-    <div class="card" style="--c:#E6E0FF;--d:#A592FF" data-m="t30"><i>⚡</i><b>30 giây</b><small>Nhanh, gọn, dồn dập</small></div>
-    <div class="card" style="--c:#DDEFFF;--d:#7CC4F5" data-m="t45"><i>⏱️</i><b>45 giây</b><small>Vừa đủ để lên combo</small></div>
-    <div class="card" style="--c:#FFF1C9;--d:#FFCB5C" data-m="t60"><i>⏳</i><b>60 giây</b><small>Chém thật nhiều từ</small></div>
+    <div class="card big" style="--c:#D8F6EF;--d:#6FD9C0" data-m="practice"><i>🌱</i><b>Luyện tập</b><small>Không bom, không mất mạng</small></div>
+    <div class="card big" style="--c:#FFE0EC;--d:#FF8FB8" data-m="classic"><i>🎮</i><b>Cổ điển</b><small>3 mạng, tránh quả bom</small></div>
+    <div class="card t" style="--c:#E6E0FF;--d:#A592FF" data-m="t30"><i>⚡</i><b>30 giây</b><small>Nhanh, gọn</small></div>
+    <div class="card t" style="--c:#DDEFFF;--d:#7CC4F5" data-m="t45"><i>⏱️</i><b>45 giây</b><small>Lên combo</small></div>
+    <div class="card t" style="--c:#FFF1C9;--d:#FFCB5C" data-m="t60"><i>⏳</i><b>60 giây</b><small>Nhiều từ nhất</small></div>
   </div>
   <p class="best" id="best"></p>
   <button class="btn alt" id="lbbtn">🏆 Bảng xếp hạng</button>
@@ -507,7 +513,7 @@ function loop(t){
   K=Math.min(2.5,Math.max(.3,(t-prevT)/16.667||1));prevT=t;
   drawBG();
   ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*9,(Math.random()-.5)*9);shake-=K}
-  if(state!=='PLAYING')drawDeco(t||0);
+  
   if(state==='PLAYING'){
     ctx.lineCap='round';
     for(let i=1;i<trail.length;i++){const p=trail[i-1],q=trail[i];if(Math.hypot(q.x-p.x,q.y-p.y)>60)continue;const f=1-q.a/9;
